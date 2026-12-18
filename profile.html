@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Profile</h1>
+    </header>
+
+    <main class="profile-container">
+        <h2>My Profile</h2>
+
+       <p><strong>Student Name:</strong>
+    <span id="name">-</span>
+</p>
+
+<p><strong>Username:</strong>
+    <span id="username">-</span>
+</p>
+
+<p><strong>Email:</strong>
+    <span id="email">-</span>
+</p>
+
+<p><strong>Phone:</strong>
+    <span id="phone">-</span>
+</p>
+<button onclick="startExam()">Start Examination</button>
+
+        <button onclick="logout()">Logout</button>
+    </main>
+
+    
+<script>
+    const username = localStorage.getItem("studentUsername");
+
+    if (!username) {
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("username").textContent = username;
+
+        fetch("http://localhost:8080/profile", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+                username: username
+            })
+        })
+        .then(response => response.text())
+        .then(data => {
+            if (data === "Student Not Found!") {
+                alert(data);
+                return;
+            }
+
+            const details = data.split("\n");
+
+            document.getElementById("name").textContent = details[0] || "-";
+            document.getElementById("email").textContent = details[1] || "-";
+            document.getElementById("phone").textContent = details[2] || "-";
+        })
+        .catch(error => {
+            alert("Unable to load student profile.");
+            console.error(error);
+        });
+    }
+    function startExam() {
+    window.location.href = "exam.html";
+}
+
+
+    function logout() {
+        localStorage.removeItem("studentUsername");
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

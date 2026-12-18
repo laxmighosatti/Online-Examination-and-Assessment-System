@@ -1,0 +1,218 @@
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f2f6fc;
+    color: #333;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #003366, #007bff);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #00264d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00d4ff;
+}
+
+/* HOME SECTION */
+.welcome {
+    text-align: center;
+    padding: 70px 20px;
+    background: white;
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.welcome h2 {
+    color: #003366;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* LOGIN AND REGISTRATION */
+.login-container {
+    background-color: white;
+    width: 90%;
+    max-width: 420px;
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #003366;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+/* INPUT FIELDS */
+input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 0 auto 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+/* FORM BUTTON */
+.login-container button {
+    width: 100%;
+}
+
+/* MESSAGE */
+#loginMessage,
+#registerMessage,
+#adminMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #0066cc;
+}
+
+/* STUDENT PROFILE */
+.profile-container {
+    width: 400px;
+    max-width: 90%;
+    margin: 50px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.profile-container h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+.profile-container p {
+    font-size: 16px;
+    margin: 20px 0;
+}
+
+.profile-container button {
+    width: 100%;
+    padding: 12px;
+    background: #e74c3c;
+}
+
+.profile-container button:hover {
+    background: #c0392b;
+}
+
+/* FOOTER */
+footer {
+    background-color: #00264d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .welcome {
+        padding: 40px 15px;
+    }
+
+    .login-container {
+        padding: 20px;
+    }
+}

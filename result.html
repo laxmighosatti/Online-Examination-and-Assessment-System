@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Results</title>
+    <link rel="stylesheet" href="../Css/style.css">
+
+    <style>
+        .result-container {
+            background: white;
+            max-width: 650px;
+            width: 90%;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .result-details {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .result-details p {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 17px;
+        }
+
+        .result-details strong {
+            color: #003366;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .result-buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Online Examination and Assessment System</h1>
+    <p>Student Examination Result</p>
+</header>
+
+<div class="result-container">
+
+    <h2>Examination Result</h2>
+
+    <h3 id="resultMessage">Your Result</h3>
+
+    <div class="result-details">
+        <p><strong>Student Name:</strong> <span id="studentName">-</span></p>
+        <p><strong>Subject:</strong> <span id="subject">Computer Fundamentals</span></p>
+        <p><strong>Total Questions:</strong> <span id="totalQuestions">5</span></p>
+        <p><strong>Correct Answers:</strong> <span id="correctAnswers">-</span></p>
+        <p><strong>Total Marks:</strong> <span id="totalMarks">-</span></p>
+        <p><strong>Obtained Marks:</strong> <span id="obtainedMarks">-</span></p>
+        <p><strong>Percentage:</strong> <span id="percentage">-</span></p>
+        <p><strong>Status:</strong> <span id="status">-</span></p>
+    </div>
+
+    <div class="result-buttons">
+        <button onclick="window.print()">Print Result</button>
+        <button onclick="goHome()">Go Home</button>
+    </div>
+
+</div>
+
+<script>
+
+function loadResult() {
+
+    const savedResult = localStorage.getItem("examResult");
+
+    if (!savedResult) {
+        document.getElementById("resultMessage").textContent =
+            "Result not available!";
+        return;
+    }
+
+    const nameMatch = savedResult.match(/Student Name:\s*(.*?)\s+Total Marks:/);
+    const totalMatch = savedResult.match(/Total Marks:\s*(\d+)/);
+    const obtainedMatch = savedResult.match(/Obtained Marks:\s*(\d+)/);
+    const percentageMatch = savedResult.match(/Percentage:\s*([\d.]+)/);
+    const statusMatch = savedResult.match(/Result:\s*(PASS|FAIL)/);
+
+    const name = nameMatch ? nameMatch[1] : "Student";
+    const total = totalMatch ? Number(totalMatch[1]) : 0;
+    const obtained = obtainedMatch ? Number(obtainedMatch[1]) : 0;
+    const percentage = percentageMatch ? Number(percentageMatch[1]) : 0;
+    const status = statusMatch ? statusMatch[1] : "UNKNOWN";
+
+    document.getElementById("studentName").textContent = name;
+    document.getElementById("totalMarks").textContent = total;
+    document.getElementById("obtainedMarks").textContent = obtained;
+    document.getElementById("correctAnswers").textContent = obtained;
+    document.getElementById("percentage").textContent = percentage + "%";
+
+    const statusElement = document.getElementById("status");
+    statusElement.textContent = status;
+    statusElement.className = status === "PASS" ? "pass" : "fail";
+
+    document.getElementById("resultMessage").textContent =
+        "Examination Completed Successfully!";
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+
+loadResult();
+
+</script>
+
+</body>
+</html>
